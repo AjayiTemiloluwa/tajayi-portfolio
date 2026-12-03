@@ -4,95 +4,62 @@
 
 /* ═════════════════════════════════════════════════════════════
    Temiloluwa Samuel Ajayi — design system
-   Robin Noguier–style: classic B&W, typography-first surfaces, one
-   sepia-brown accent, and an archival photo treatment (B&W + brown
-   vignette + film grain). LIGHT is the base; `.dark` re-themes.
+   Editorial: warm paper, ink text, one evergreen accent. Serif
+   display type on a 12-column grid, hairline rules instead of
+   boxes, photographs in black & white. Colours are RGB triplets
+   so Tailwind can apply alpha (text-fg/60, border-fg/15 …).
    ═════════════════════════════════════════════════════════════ */
 :root {
-  /* canonical tokens — light (paper) values */
-  --ink: #f3efe6; /* background — warm paper */
-  --parchment: #221c13; /* primary text — deep espresso */
-  --sepia: #7c5f3a; /* the single accent — vignette brown */
-  --sepia-dim: #5e492c; /* accent at rest / secondary */
-  --ember: #9e4028; /* warnings / overdue / destructive */
-  --moss: #465c41; /* completed / achieved */
-
-  /* RGB triplets (Tailwind alpha support) */
-  --ink-rgb: 243 239 230;
-  --parchment-rgb: 34 28 19;
-  --bg-rgb: 243 239 230;
-  --fg-rgb: 34 28 19;
-  --sepia-rgb: 124 95 58;
-  --sepia-dim-rgb: 94 73 44;
+  --bg-rgb: 247 245 240; /* paper */
+  --fg-rgb: 22 21 15; /* ink */
+  --mist-rgb: 238 235 227; /* tinted band */
+  --accent-rgb: 31 90 67; /* evergreen — the single accent */
+  --accent-dim-rgb: 22 66 49;
   --ember-rgb: 158 64 40;
-  --moss-rgb: 70 92 65;
-  --sepia-glow-rgb: 141 111 69;
 
-  /* derived */
-  --bg: #f3efe6;
-  --fg: #221c13;
-  --surface: rgba(255, 255, 255, 0.55);
-  --surface-solid: #faf6ee;
-  --mist: rgba(34, 28, 19, 0.08);
-  --mist-solid: #ece7db;
-  --mist-solid-rgb: 236 231 219;
-  --glass: rgba(34, 28, 19, 0.03);
-  --glass-border: rgba(34, 28, 19, 0.13);
-  --glass-strong: rgba(250, 246, 238, 0.94);
-  --glass-sepia-bg: rgba(124, 95, 58, 0.09);
-  --glass-sepia-border: rgba(124, 95, 58, 0.28);
-
-  /* fluid type scale — never a raw px in a component */
-  --text-display: clamp(2.5rem, 4vw + 1.5rem, 4.75rem);
-  --text-h1: clamp(1.75rem, 1.6vw + 1.4rem, 2.5rem);
-  --text-heading: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
-  --text-body: clamp(0.875rem, 0.1vw + 0.85rem, 0.9375rem);
-  --text-caption: clamp(0.6875rem, 0.05vw + 0.68rem, 0.75rem);
-  --text-mono: clamp(0.75rem, 0.05vw + 0.74rem, 0.8125rem);
-
-  /* 8pt spacing grid */
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --space-5: 48px;
-  --space-6: 64px;
-
-  --radius-s: 6px;
-  --radius-m: 8px;
+  --bg: rgb(var(--bg-rgb));
+  --fg: rgb(var(--fg-rgb));
+  color-scheme: light;
 }
 
-/* ── DARK — the canonical look ── */
-.dark {
-  --ink: #0d0b09; /* background — warm near-black */
-  --parchment: #f2ede3; /* primary text / light surfaces */
-  --sepia: #a68a60; /* the single accent — vignette brown */
-  --sepia-dim: #7d6645;
-  --ember: #8a4a38;
-  --moss: #4a5d45;
+/* Dark palette — chosen by the theme toggle (or the system setting on a
+   first visit); <html data-theme> is set before paint by the layout. */
+:root[data-theme='dark'] {
+  --bg-rgb: 18 18 15;
+  --fg-rgb: 237 234 226;
+  --mist-rgb: 29 29 24;
+  --accent-rgb: 134 196 163;
+  --accent-dim-rgb: 108 170 138;
+  color-scheme: dark;
+}
 
-  --ink-rgb: 13 11 9;
-  --parchment-rgb: 242 237 227;
-  --bg-rgb: 13 11 9;
-  --fg-rgb: 242 237 227;
-  --sepia-rgb: 166 138 96;
-  --sepia-dim-rgb: 125 102 69;
-  --ember-rgb: 138 74 56;
-  --moss-rgb: 74 93 65;
-  --sepia-glow-rgb: 200 171 124;
+/* The closing page (Contact) inverts: ink ground, paper type. Any
+   element inside picks the swapped tokens up automatically. */
+.theme-ink {
+  --bg-rgb: 22 21 15;
+  --fg-rgb: 247 245 240;
+  --mist-rgb: 34 33 26;
+  --accent-rgb: 150 201 174;
+  --accent-dim-rgb: 119 172 144;
+  background: rgb(var(--bg-rgb));
+  color: rgb(var(--fg-rgb));
+}
+/* In the dark theme the page is already dark; lift the closing page one
+   step so it still reads as a separate surface. */
+:root[data-theme='dark'] .theme-ink {
+  --bg-rgb: 30 30 25;
+  --mist-rgb: 40 40 34;
+}
 
-  --bg: #0d0b09;
-  --fg: #f2ede3;
-  --surface: rgba(13, 11, 9, 0.6);
-  --surface-solid: #15110e;
-  --mist: rgba(242, 237, 227, 0.08);
-  --mist-solid: #1a1613;
-  --mist-solid-rgb: 26 22 19;
-  --glass: rgba(242, 237, 227, 0.04);
-  --glass-border: rgba(242, 237, 227, 0.1);
-  --glass-strong: rgba(13, 11, 9, 0.9);
-  --glass-sepia-bg: rgba(166, 138, 96, 0.1);
-  --glass-sepia-border: rgba(166, 138, 96, 0.2);
+/* Theme toggle icon — decided by CSS so server and client render agree. */
+.theme-icon-sun {
+  display: none;
+}
+:root[data-theme='dark'] .theme-icon-sun {
+  display: block;
+}
+:root[data-theme='dark'] .theme-icon-moon {
+  display: none;
 }
 
 /* ── Base ── */
@@ -100,7 +67,6 @@ html {
   background: var(--bg);
   color: var(--fg);
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
   overflow-x: clip;
   max-width: 100%;
   scroll-behavior: smooth;
@@ -110,31 +76,27 @@ body {
   background: var(--bg);
   color: var(--fg);
   max-width: 100%;
-  overflow-x: hidden;
   overflow-x: clip;
   overflow-wrap: break-word;
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-tap-highlight-color: transparent;
-  font-size: 16px;
-  line-height: 1.5;
+  font-feature-settings: 'ss01', 'cv11';
 }
 
 ::selection {
-  background: rgba(var(--sepia-rgb) / 0.35);
-  color: var(--fg);
+  background: rgb(var(--accent-rgb) / 0.22);
 }
 
-/* Keyboard focus — visible everywhere, warm accent to match the theme */
 :focus-visible {
-  outline: 2px solid rgb(var(--sepia-rgb));
+  outline: 2px solid rgb(var(--accent-rgb));
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
-/* Thin sepia scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -142,32 +104,64 @@ body {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(var(--sepia-rgb) / 0.35);
+  background: rgb(var(--fg-rgb) / 0.22);
   border-radius: 999px;
   border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--sepia-rgb) / 0.55);
+  background: rgb(var(--fg-rgb) / 0.4);
 }
 
-/* ── Dynamic color utilities ── */
-.bg-paper {
-  background: var(--bg);
-}
-.text-ink {
-  color: var(--fg);
-}
-.bg-surface {
-  background: var(--surface);
-}
-.bg-surface-solid {
-  background: var(--surface-solid);
-}
-.bg-mist {
-  background: var(--mist);
+/* ── Type & controls — the shared vocabulary ── */
+@layer components {
+  /* small-caps style label that opens a block */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+  /* quiet supporting line: dates, places, issuers */
+  .meta {
+    @apply text-[13px] leading-snug text-fg/65;
+  }
+  /* serif display — headings, figures, pull quotes */
+  .display {
+    @apply font-display font-normal tracking-[-0.02em] text-fg;
+  }
+  /* running copy */
+  .prose-body {
+    @apply text-base leading-relaxed text-fg/75;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition;
+  }
+  .btn-primary {
+    @apply btn bg-fg text-paper hover:bg-accent;
+  }
+  .btn-ghost {
+    @apply btn border border-fg/30 text-fg hover:border-fg;
+  }
+  /* inline text link with an underline that fills on hover */
+  .link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 transition hover:decoration-accent;
+  }
+  /* round icon button (social marks, menu, back-to-top) */
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full border border-fg/20 text-fg/70 transition hover:border-fg hover:text-fg;
+  }
 }
 
-/* ── Cursor Light — soft warm glow that trails the pointer ── */
+/* ── Rules — 1px ink at low alpha ── */
+.hairline {
+  border: 1px solid rgb(var(--fg-rgb) / 0.14);
+}
+.hairline-top {
+  border-top: 1px solid rgb(var(--fg-rgb) / 0.14);
+}
+.hairline-bottom {
+  border-bottom: 1px solid rgb(var(--fg-rgb) / 0.14);
+}
+
+/* ── Cursor light — a soft tint that trails the pointer, with a hint label ── */
 .cursor-glow {
   position: fixed;
   inset: 0;
@@ -180,186 +174,52 @@ body {
 .cursor-glow.is-active {
   opacity: 1;
 }
-.cursor-glow-halo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  will-change: transform;
-  mix-blend-mode: screen;
-  background: radial-gradient(
-    circle closest-side,
-    rgba(166, 138, 96, 0.16),
-    rgba(166, 138, 96, 0.07) 42%,
-    transparent 72%
-  );
-}
+.cursor-glow-halo,
 .cursor-glow-core {
   position: absolute;
   top: 0;
   left: 0;
-  width: 150px;
-  height: 150px;
   border-radius: 50%;
   will-change: transform;
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
+}
+.cursor-glow-halo {
+  width: 520px;
+  height: 520px;
   background: radial-gradient(
     circle closest-side,
-    rgba(242, 237, 227, 0.13),
-    rgba(166, 138, 96, 0.05) 55%,
-    transparent 78%
+    rgb(var(--accent-rgb) / 0.07),
+    rgb(var(--accent-rgb) / 0.03) 42%,
+    transparent 72%
   );
+}
+.cursor-glow-core {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle closest-side, rgb(var(--accent-rgb) / 0.08), transparent 75%);
+}
+:root[data-theme='dark'] .cursor-glow-halo,
+:root[data-theme='dark'] .cursor-glow-core {
+  mix-blend-mode: screen;
 }
 .cursor-glow-label {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(var(--sepia-rgb) / 0.96);
-  color: #0d0b09;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.24);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  background: rgb(var(--fg-rgb));
+  color: rgb(var(--bg-rgb));
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
-html:not(.dark) .cursor-glow-label {
-  color: #fffdf6;
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 1px 8px rgba(66, 48, 22, 0.3);
-}
-html:not(.dark) .cursor-glow-halo {
-  mix-blend-mode: multiply;
-  background: radial-gradient(
-    circle closest-side,
-    rgba(124, 95, 58, 0.12),
-    rgba(124, 95, 58, 0.05) 42%,
-    transparent 72%
-  );
-}
-html:not(.dark) .cursor-glow-core {
-  mix-blend-mode: multiply;
-  background: radial-gradient(
-    circle closest-side,
-    rgba(94, 73, 44, 0.1),
-    rgba(124, 95, 58, 0.04) 55%,
-    transparent 78%
-  );
-}
 
-/* ── Spotlight on every card/box ── */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-}
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(166, 138, 96, 0.12),
-    transparent 46%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-.card::before,
-.glass::before,
-.glass-sepia::before,
-[data-fx]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(166, 138, 96, 0.1),
-    transparent 46%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.card:hover::before,
-.glass:hover::before,
-.glass-sepia:hover::before,
-[data-fx]:hover::before {
-  opacity: 1;
-}
-
-/* ── Text nearest the cursor reacts ── */
-.text-lit {
-  transition: text-shadow 0.5s ease, filter 0.5s ease, transform 0.5s ease;
-  filter: brightness(1.06);
-  text-shadow: 0 0 18px rgba(240, 224, 190, 0.2);
-}
-h1.text-lit,
-h2.text-lit,
-h3.text-lit,
-.font-display.text-lit {
-  filter: brightness(1.09);
-  text-shadow: 0 0 36px rgba(240, 224, 190, 0.34), 0 0 2px rgba(240, 224, 190, 0.2);
-}
-h4.text-lit,
-h5.text-lit,
-h6.text-lit {
-  filter: brightness(1.18);
-  letter-spacing: 0.012em;
-}
-p.text-lit,
-li.text-lit,
-blockquote.text-lit,
-dd.text-lit,
-figcaption.text-lit {
-  transform: translateY(-1px);
-  text-shadow: 0 7px 24px rgba(240, 224, 190, 0.18);
-}
-
-/* ── Surfaces (glass family) ── */
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-}
-.glass-strong {
-  background: var(--glass-strong);
-  border: 1px solid var(--glass-border);
-}
-.glass-sepia {
-  background: var(--glass-sepia-bg);
-  border: 1px solid var(--glass-sepia-border);
-}
-
-/* ── Hairline — 1px sepia-dim at 20% ── */
-.hairline {
-  border: 1px solid rgba(var(--sepia-rgb) / 0.2);
-}
-.hairline-top {
-  border-top: 1px solid rgba(var(--sepia-rgb) / 0.2);
-}
-.hairline-bottom {
-  border-bottom: 1px solid rgba(var(--sepia-rgb) / 0.2);
-}
-.hairline-left {
-  border-left: 1px solid rgba(var(--sepia-rgb) / 0.2);
-}
-.hairline-right {
-  border-right: 1px solid rgba(var(--sepia-rgb) / 0.2);
-}
-
-/* ── Desktop scroll-ripple trail ── */
+/* ── Scroll ripples + touch feedback ── */
 .scrollfx-layer {
   position: fixed;
   inset: 0;
@@ -370,66 +230,27 @@ figcaption.text-lit {
 .scroll-ripple {
   position: absolute;
   border-radius: 999px;
-  border: 1px solid rgba(var(--sepia-rgb) / 0.1);
-  box-shadow: inset 0 0 6px rgba(var(--sepia-rgb) / 0.03);
+  border: 1px solid rgb(var(--accent-rgb) / 0.16);
   transform: translate(-50%, -50%) scale(0.85);
-  opacity: 0.2;
+  opacity: 0.25;
   animation: scroll-ripple 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 @keyframes scroll-ripple {
   0% {
     transform: translate(-50%, -50%) scale(0.7);
-    opacity: 0.2;
+    opacity: 0.25;
   }
   100% {
     transform: translate(-50%, -50%) scale(0.55);
     opacity: 0;
   }
 }
-
-/* ── Animated conic border beam ── */
-@property --beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes beam-spin {
-  to {
-    --beam-angle: 360deg;
-  }
-}
-.border-beam {
-  position: relative;
-  box-shadow: 0 0 0 1px rgba(var(--sepia-rgb) / 0.35);
-}
-.border-beam::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0%,
-    rgba(var(--sepia-rgb) / 0.9) 14%,
-    transparent 30%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: beam-spin 3.4s linear infinite;
-  pointer-events: none;
-}
-
-/* ── Touch FX (mobile) ── */
 .touch-halo {
   position: absolute;
   width: 120px;
   height: 120px;
   border-radius: 999px;
-  background: radial-gradient(closest-side, rgba(233, 217, 184, 0.22), transparent 70%);
-  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgb(var(--accent-rgb) / 0.14), transparent 70%);
   transform: translate(-50%, -50%) scale(0.4);
   animation: touch-halo 0.7s ease-out forwards;
   pointer-events: none;
@@ -439,7 +260,7 @@ figcaption.text-lit {
   width: 72px;
   height: 72px;
   border-radius: 999px;
-  border: 1px solid rgba(var(--sepia-rgb) / 0.4);
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
   transform: translate(-50%, -50%) scale(0.3);
   animation: touch-ripple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
@@ -452,9 +273,7 @@ figcaption.text-lit {
   height: 3px;
   margin: -1.5px;
   border-radius: 999px;
-  background: #e9d9b8;
-  box-shadow: 0 0 8px 1.5px rgba(222, 190, 130, 0.75);
-  transform: translate(0, 0) scale(1);
+  background: rgb(var(--accent-rgb));
   opacity: 1;
   animation: touch-spark 0.75s cubic-bezier(0.12, 0.8, 0.3, 1) forwards;
   pointer-events: none;
@@ -492,7 +311,7 @@ figcaption.text-lit {
   }
 }
 .marquee-track {
-  animation: marquee-x 36s linear infinite;
+  animation: marquee-x 40s linear infinite;
 }
 .marquee-track:hover {
   animation-play-state: paused;
@@ -501,7 +320,7 @@ figcaption.text-lit {
 /* ── Scroll reveal (IntersectionObserver in Reveal.tsx) ── */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(18px);
   transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
@@ -509,22 +328,6 @@ figcaption.text-lit {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Per-letter hero rise */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.6em) rotate(4deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0);
-  }
-}
-.rise-in {
-  opacity: 0;
-  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Availability dot */
@@ -543,114 +346,79 @@ figcaption.text-lit {
   animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* Ambient sepia haze behind hero */
-.hero-haze {
-  background: radial-gradient(
-    ellipse 80% 55% at 50% 0%,
-    rgba(var(--sepia-rgb) / 0.1),
-    transparent 70%
-  );
-}
-
-/* Sepia gradient display text */
-.text-sepia-grad {
-  background: linear-gradient(
-    115deg,
-    rgba(var(--sepia-rgb) / 1) 0%,
-    rgba(var(--sepia-glow-rgb) / 1) 45%,
-    rgba(var(--sepia-rgb) / 0.75) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Hover outline for work rows */
-.sepia-outline {
-  border-color: rgb(var(--sepia-rgb) / 0.45) !important;
-}
-
-/* ── Archival photo treatment — the B&W identity ─────────────────
-   .photo-bw    grayscale + warm sepia wash + gentle lift on hover
-   .photo-vign  brown vignette overlay — pairs with .photo-bw
-   .photo-plate framed archival print: grain + vignette + hairline   */
+/* ── Photographs — black & white, colour returns on hover ── */
 .photo-bw {
-  filter: grayscale(1) sepia(0.18) contrast(1.04) brightness(0.99);
-  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: grayscale(1) contrast(1.05);
+  /* filter only — transforms belong to GSAP; a CSS transform transition
+     would chase every animation frame and make motion lag and wobble */
+  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.photo-bw:hover {
-  filter: grayscale(1) sepia(0.08) contrast(1.06) brightness(1.03);
-}
-.photo-vign::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    ellipse 120% 100% at 50% 38%,
-    transparent 54%,
-    rgba(84, 62, 34, 0.14) 80%,
-    rgba(58, 42, 22, 0.3) 100%
-  );
-  pointer-events: none;
-}
-.photo-plate::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+/* Colour returns when the photo itself OR anything wrapping it is hovered
+   (frames, shutters, gallery tiles, links) — overlays such as shades and
+   captions sit on top of many photos and would otherwise swallow the hover.
+   On touch screens TouchFx adds .is-colour while a finger rests on a photo. */
+.photo-bw:hover,
+.photo-bw.is-colour,
+:is(figure, a, [data-shot], [data-tile], [data-shutter], [data-photo]):hover .photo-bw {
+  filter: grayscale(0) contrast(1);
 }
 
-/* ── Reduced motion: stillness is a feature ── */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .scroll-ripple,
-  .touch-halo,
-  .touch-ripple,
-  .touch-spark,
-  .ping-soft,
-  .floaty,
-  .border-beam::before {
-    animation: none !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .rise-in {
-    opacity: 1;
-    animation: none;
-  }
-  .photo-bw {
-    transition: none;
-  }
-  .text-lit,
-  h1.text-lit,
-  h2.text-lit,
-  h3.text-lit,
-  h4.text-lit,
-  h5.text-lit,
-  h6.text-lit,
-  p.text-lit,
-  li.text-lit,
-  blockquote.text-lit,
-  dd.text-lit,
-  figcaption.text-lit,
-  .font-display.text-lit {
-    transition: none !important;
-    transform: none !important;
+/* Hero portrait: once the 3D scene is live, the flat image fades out
+   beneath it (it stays as the no-WebGL / reduced-motion fallback). */
+.portrait-fallback {
+  transition: opacity 0.5s ease, filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-shutter]:has([data-portrait-stage][data-live]) .portrait-fallback {
+  opacity: 0;
+}
+
+/* The photo row scrolls sideways; its scrollbar is replaced by the
+   counter and arrow buttons above it. */
+.plates-row {
+  scrollbar-width: none;
+}
+.plates-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── GSAP SplitText word masks: room for italic overhang and descenders ── */
+.sw-mask {
+  padding: 0 0.08em 0.16em 0;
+  margin: 0 -0.08em -0.16em 0;
+}
+
+/* ── Gallery: the wall and the viewer frame ──
+   --t is one tile's width; the wall (4 × 3 tiles, 4:5) always fits the
+   screen in both directions. The frame is the size a photo is dived into. */
+.gallery-wall {
+  --t: min(19vw, 16svh);
+  grid-template-columns: repeat(4, var(--t));
+  grid-auto-rows: calc(var(--t) * 1.25);
+  gap: calc(var(--t) * 0.08);
+  transform-style: preserve-3d;
+}
+.gallery-frame {
+  height: min(66svh, 100vw);
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 639px) {
+  .gallery-wall {
+    --t: min(27vw, 14svh);
+    grid-template-columns: repeat(3, var(--t));
   }
 }
 
-/* ── Levitation (Float) ───────────────────────────────────────── */
+/* ── Magnetic elements (moved by TextFx) ── */
+[data-magnetic],
+.btn-primary,
+.btn-ghost {
+  will-change: transform;
+}
+
+/* ── Levitation (Float) ── */
 @keyframes float-y {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(calc(var(--float-amp, 6px) * -0.5)) rotate(var(--float-rot, 0deg));
   }
   50% {
@@ -661,4 +429,114 @@ figcaption.text-lit {
   animation: float-y var(--float-dur, 8s) ease-in-out infinite;
   animation-delay: var(--float-delay, 0s);
   will-change: transform;
+}
+
+/* ── Reduced motion: stillness is a feature ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .scroll-ripple,
+  .touch-halo,
+  .touch-ripple,
+  .touch-spark,
+  .ping-soft,
+  .floaty {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .photo-bw {
+    transition: none;
+  }
+}
+/* ── Pull-cord theme toggle: glass shatter + silk pull ── */
+.glass-shard {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  filter: blur(0.5px);
+  transform-origin: 50% 50%;
+  animation: glass-shatter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+@keyframes glass-shatter {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(0.2);
+    opacity: 0;
+  }
+}
+.flashlight-beam {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: radial-gradient(650px at var(--fx, 50%) var(--fy, 50%), rgba(255 244 210 / 0.18), transparent 55%);
+/* ── Scroll effects: pond ripple, sunset scroll, pour scroll ── */
+/* Pond ripple — click anywhere for expanding rings */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+@keyframes ripple {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Sunset scroll — background shifts toward sunset as you scroll */
+html.sunset-scroll {
+  transition: background 0.3s ease;
+}
+.sunset-band {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--bg),
+    var(--sunset-color, rgba(255, 120, 60, 0.15))
+  );
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+html.sunset-scroll .sunset-band { opacity: 1; }
+
+/* Pour scroll — liquid reveal for sections on scroll */
+.pour-reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  animation: pour-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.pour-reveal:nth-child(2n) { animation-delay: 0.15s; }
+.pour-reveal:nth-child(3n) { animation-delay: 0.3s; }
+@keyframes pour-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 }

@@ -1,32 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import { CursorGlow } from "@/components/ui/CursorGlow";
-import { ScrollFx } from "@/components/ui/ScrollFx";
 import { ScrollRipples } from "@/components/ui/ScrollRipples";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { TouchFx } from "@/components/ui/TouchFx";
+import { TextFx } from "@/components/ui/TextFx";
+import ScrollEffects from "@/components/ui/ScrollEffects";
+import { profile } from "@/data/resume";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sans = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const display = Newsreader({
+  variable: "--font-display",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
+const siteTitle = `${profile.name} — AI, Energy & Finance`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://temiloluwaajayi.vercel.app"),
-  title: "Temiloluwa Samuel Ajayi — Sustainable Energy & Climate Fintech",
-  description:
-    "Building a career in sustainable energy and climate fintech — AI systems that make energy operations safer and cleaner, and the financial infrastructure that funds the transition.",
+  metadataBase: new URL(profile.siteUrl),
+  title: { default: siteTitle, template: `%s — ${profile.name}` },
+  description: profile.statement,
   keywords: [
     "Temiloluwa Ajayi",
     "Climate Fintech",
@@ -42,32 +42,33 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   openGraph: {
-    title: "Temiloluwa Samuel Ajayi — Sustainable Energy & Climate Fintech",
-    description:
-      "AI systems for safer, cleaner energy operations and the financial infrastructure that funds the transition — a career built at the intersection of energy, climate, AI and finance.",
+    title: siteTitle,
+    description: profile.statement,
     type: "website",
+    siteName: profile.name,
+    locale: "en_NG",
   },
 };
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0A0908", // --ink
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#12120f" },
+  ],
 };
 
-/** Structured data — who this is, and where else to find him. */
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Temiloluwa Samuel Ajayi",
-  jobTitle: "Climate Fintech & AI Systems Builder",
-  email: "mailto:temiloluwaajayi2019@gmail.com",
-  url: "https://temiloluwaajayi.vercel.app",
-  sameAs: [
-    "https://github.com/AjayiTemiloluwa",
-    "https://www.linkedin.com/in/temiloluwa-ajayi-b5b566236/",
-  ],
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  url: profile.siteUrl,
+  sameAs: [profile.github, profile.linkedin],
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "University of Ibadan" },
     { "@type": "CollegeOrUniversity", name: "WorldQuant University" },
@@ -80,19 +81,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable} dark h-full antialiased`}
+      className={`${sans.variable} ${display.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-paper text-ink font-sans">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full bg-paper font-sans text-fg">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <CursorGlow />
-        <ScrollFx />
         <ScrollRipples />
         <SmoothScroll />
         <TouchFx />
+        <TextFx />
+        <ScrollEffects />
         {children}
       </body>
     </html>
